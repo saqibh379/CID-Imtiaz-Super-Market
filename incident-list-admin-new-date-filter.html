@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>CID</title>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Noto+Nastaliq+Urdu&amp;subset=arabic,latin-ext&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins&amp;display=swap">
+    <link rel="stylesheet" href="assets/fonts/fontawesome-all.min.css">
+    <link rel="stylesheet" href="assets/fonts/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/fonts/ionicons.min.css">
+    <link rel="stylesheet" href="assets/fonts/fontawesome5-overrides.min.css">
+    <link rel="stylesheet" href="assets/css/CriminalImage.css">
+    <link rel="stylesheet" href="assets/css/Navbar-Right-Links-Dark-icons.css">
+    <link rel="stylesheet" href="assets/css/Select-Search.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        /* Edit Mode Toggle Switch */
+        .edit-toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .edit-toggle-switch input {
+            display: none;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #dc3545;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-slider:before {
+            content: "";
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            border-radius: 50%;
+            transition: 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .edit-mode-toggle:checked+.toggle-slider {
+            background: #28a745;
+        }
+
+        .edit-mode-toggle:checked+.toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        .toggle-text {
+            font-size: 8px;
+            font-weight: bold;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            z-index: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .toggle-text:first-child {
+            opacity: 1;
+        }
+
+        .toggle-text:last-child {
+            opacity: 0;
+        }
+
+        .edit-mode-toggle:checked+.toggle-slider .toggle-text:first-child {
+            opacity: 0;
+        }
+
+        .edit-mode-toggle:checked+.toggle-slider .toggle-text:last-child {
+            opacity: 1;
+        }
+
+        /* Hover effect */
+        .edit-toggle-switch:hover .toggle-slider {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+    <script src="assets/js/filter.js"></script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-md sticky-top shadow py-3 navbar-dark"
+        style="background: var(--bs-info-text-emphasis);">
+        <div class="container-fluid"><a class="navbar-brand d-flex align-items-center" href="#"
+                style="width: 120px;"><span
+                    class="bs-icon-sm bs-icon-rounded bs-icon-primary d-flex justify-content-center align-items-center me-2 bs-icon"
+                    style="width: 100%;height: 26px;"><img class="img-fluid"
+                        src="assets/img/Logo/logo-GLPI-250-black.png" width="75" height="28"
+                        style="width: 100%;background: var(--bs-navbar-brand-color);padding: 3px;border-radius: 3px;padding-right: 8px;padding-left: 8px;"></span></a><button
+                data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#navcol-1"><span
+                    class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navcol-1">
+                <div class="me-auto">
+                    <h4
+                        style="color: var(--bs-light);margin-bottom: 0px;font-family: Poppins, sans-serif;padding: 0px;padding-top: 4px;">
+                        Admin Panel</h4>
+                </div>
+                <div style="margin-right: 12px;">
+                    <div class="dropdown d-xl-flex align-items-xl-center"><a class="dropdown-toggle"
+                            aria-expanded="false" data-bs-toggle="dropdown" href="#"
+                            style="background: #ffffff00;padding: 9px;border-radius: 3px;padding-top: 6px;padding-bottom: 6px;border-width: 1px;border-style: solid;color: var(--bs-navbar-active-color);padding-right: 10px;padding-left: 10px;"><i
+                                class="fa fa-user-circle"></i>&nbsp;<span>&nbsp;Saqib Hussain&nbsp;</span></a>
+                        <div class="dropdown-menu"
+                            style="margin-left: 0px;margin-top: 2px;border-top-right-radius: 0px;border-bottom-right-radius: 0px;">
+                            <a class="dropdown-item" href="incident-list-admin-new-date-filter.html">All Incidents</a><a
+                                class="dropdown-item" href="users-List.html">All User</a><a class="dropdown-item"
+                                href="login.html">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <section style="margin-top: 24px;">
+        <div class="container">
+            <div class="row">
+                <div class="col d-flex flex-column"
+                    style="border-bottom-width: 0px;border-bottom-color: var(--bs-blue);">
+                    <div style="border-bottom: 1px solid var(--bs-blue);width: 100%;">
+                        <h4 style="color: var(--bs-blue);font-family: Poppins, sans-serif;">Incidents List</h4>
+                    </div>
+                    <div
+                        style="margin-top: 12px;padding: 12px;background: rgba(255,255,255,0.5);border: 0px solid rgba(174,174,174,0.54);box-shadow: 0px 2px 6px 1px rgba(197,186,186,0.67);border-radius: 15px;margin-bottom: 18px;">
+                        <div class="row">
+                            <div class="col-3">
+                                <div><label class="form-label">CNIC</label><input type="text" id="filterCnic"
+                                        class="form-control"></div>
+                            </div>
+                            <div class="col-3">
+                                <div><label class="form-label">Name</label><input type="text" id="filterName"
+                                        class="form-control"></div>
+                            </div>
+                            <div class="col-3">
+                                <div><label class="form-label">Store</label><select id="filterStore"
+                                        class="chosen form-control" required="" style="color: #232323;width: 100%;">
+                                        <option value="" selected="">Select Store</option>
+                                        <option value="Gulshan-Mega-Karachi">Gulshan-Mega-Karachi</option>
+                                        <option value="Nazimabad-Express-Karachi">Nazimabad-Express-Karachi</option>
+                                        <option value="SKT-Sialkot">SKT-Sialkot</option>
+                                    </select></div>
+                            </div>
+                            <div class="col-3">
+                                <div><label class="form-label">Is Employee</label><select id="filterIsEmployee"
+                                        class="chosen form-control" required="" style="color: #232323;width: 100%;">
+                                        <option value="" selected="">Select Status</option>
+                                        <option value="yes">Yes</option>
+                                        <option value="no">No</option>
+                                    </select></div>
+                            </div>
+                        </div>
+                        <div class="row" style="margin-top: 18px;">
+                            <div class="col-3">
+                                <div><label class="form-label">FIR</label><select id="filterFIR"
+                                        class="chosen form-control" required="" style="color: #232323;width: 100%;">
+                                        <option value="" selected="">Select Status</option>
+                                        <option value="yes">Yes</option>
+                                        <option value="no">No</option>
+                                    </select></div>
+                            </div>
+                            <div class="col-3">
+                                <div><label class="form-label">Posted</label><select id="filterIsPosted"
+                                        class="chosen form-control" required="" style="color: #232323;width: 100%;">
+                                        <option value="" selected="">Select Status</option>
+                                        <option value="yes">Yes</option>
+                                        <option value="no">No</option>
+                                    </select></div>
+                            </div>
+                            <div class="col-3">
+                                <div><label class="form-label">Start Date</label><input id="filterStartDate"
+                                        class="form-control" type="date"></div>
+                            </div>
+                            <div class="col-3">
+                                <div><label class="form-label">End Date</label><input id="filterEndDate"
+                                        class="form-control" type="date"></div>
+                            </div>
+                        </div>
+                        <div class="row d-xl-flex justify-content-xl-end" style="padding-top: 16px;">
+                            <div class="col-3 d-flex flex-row justify-content-xl-end">
+                                <div class="d-xl-flex justify-content-xl-end" style="margin-right: 8px;"><button
+                                        class="btn btn-outline-dark btn-sm" id="btnReset" type="button"
+                                        style="border-radius: 9px;width: 45.266px;"><i
+                                            class="icon ion-ios-refresh-empty"
+                                            style="font-size: 22px;"></i>&nbsp;</button></div>
+                                <div class="d-xl-flex justify-content-xl-end"><button
+                                        class="btn btn-outline-dark btn-sm" id="btnSearch" type="button"
+                                        style="border-radius: 8px;width: 130.266px;"><i class="fas fa-filter"
+                                            style="font-size: 12px;"></i>&nbsp;Search Result</button></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 16px;width: 100%;">
+                        <div class="table-responsive" id="dataTable">
+                            <table class="table table-striped table-hover table-bordered">
+                                <thead style="font-size: 14px;">
+                                    <tr class="text-center"
+                                        style="background: var(--bs-blue);color: var(--bs-white);font-family: 'Poppins';font-size: 14px;">
+                                        <th
+                                            style="width: 250.672px;background: var(--bs-primary-border-subtle);color: var(--bs-black);">
+                                            Image</th>
+                                        <th
+                                            style="background: var(--bs-primary-border-subtle);color: var(--bs-black);width: 130.469px;">
+                                            Store</th>
+                                        <th
+                                            style="width: 150.578px;background: var(--bs-primary-border-subtle);color: var(--bs-black);">
+                                            Name</th>
+                                        <th
+                                            style="background: var(--bs-primary-border-subtle);color: var(--bs-black);width: 157.484px;">
+                                            CNIC</th>
+                                        <th
+                                            style="background: var(--bs-primary-border-subtle);color: var(--bs-black);width: 80.4688px;">
+                                            Date</th>
+                                        <th
+                                            style="background: var(--bs-primary-border-subtle);color: var(--bs-black);width: 80.828px;">
+                                            Is Employee</th>
+                                        <th
+                                            style="background: var(--bs-primary-border-subtle);color: var(--bs-black);width: 80.2031px;">
+                                            FIR</th>
+                                        <th
+                                            style="background: var(--bs-primary-border-subtle);color: var(--bs-black);width: 80.2031px;">
+                                            Is Posted</th>
+                                        <th
+                                            style="width: 186.562px;background: var(--bs-primary-border-subtle);color: var(--bs-black);">
+                                            Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="incidentTableBody">
+                                    <tr class="text-center d-table-row">
+                                        <td><img class="img-fluid" id="criminal-image"
+                                                src="assets/img/Portrait/testpurpose.png" height="50" width="50"
+                                                alt="Image"
+                                                style="width: 150px;border-radius: 10px;border: 0px solid rgb(95,95,95) ;">
+                                        </td>
+                                        <td class="align-content-center">Gulshan-Mega-Karachi</td>
+                                        <td class="align-content-center">Aqib Ehsan</td>
+                                        <td class="align-content-center">42201-4262132-5</td>
+                                        <td class="align-content-center">05/03/2025</td>
+                                        <td class="align-content-center"><button class="btn btn-primary btn-sm"
+                                                type="button"
+                                                style="background: rgba(57,205,136,0.14);border-style: none;border-radius: 23px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-success);font-weight: bold;font-size: 12px;height: 34px;width: 70.2656px;">&nbsp;Yes</button>
+                                        </td>
+                                        <td class="align-content-center"><button class="btn btn-primary btn-sm"
+                                                type="button"
+                                                style="background: rgba(57,205,136,0.14);border-style: none;border-radius: 23px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-success);font-weight: bold;font-size: 12px;height: 34px;width: 70.2656px;"><i
+                                                    class="icon ion-android-done-all"
+                                                    style="font-size: 13px;"></i>&nbsp;Yes</button></td>
+                                        <td class="align-content-center"><button class="btn btn-primary btn-sm"
+                                                type="button"
+                                                style="background: rgba(57,205,136,0.14);border-style: none;border-radius: 23px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-success);font-weight: bold;font-size: 12px;height: 34px;width: 70.2656px;"><i
+                                                    class="icon ion-android-done-all"
+                                                    style="font-size: 13px;"></i>&nbsp;Yes</button></td>
+                                        <td class="text-center align-content-center">
+                                            <div
+                                                class="d-flex flex-column justify-content-center align-items-center gap-2">
+                                                <a class="btn btn-primary" role="button"
+                                                    style="background: var(--bs-highlight-color);border-style: none;border-radius: 4px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-white);font-weight: bold;font-size: 12px;height: 30px;box-shadow: 0px 1px 5px 1px #b4b4b4;"
+                                                    href="Print-two-section-General.html">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+                                                        fill="currentColor" viewBox="0 0 16 16" class="bi bi-printer"
+                                                        style="font-size: 16px;">
+                                                        <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"></path>
+                                                        <path
+                                                            d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1">
+                                                        </path>
+                                                    </svg>&nbsp;Print
+                                                </a>
+                                                <a class="btn btn-primary btn-sm" role="button"
+                                                    style="background: var(--bs-body-bg);border-style: none;border-radius: 4px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-emphasis-color);font-weight: bold;font-size: 12px;height: 30px;box-shadow: 0px 1px 8px 2px #cfcfcf;"
+                                                    href="Accused-Employee-View-Posted-Admin.html">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+                                                        fill="currentColor" viewBox="0 0 16 16" class="bi bi-eye"
+                                                        style="font-size: 16px;">
+                                                        <path
+                                                            d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z">
+                                                        </path>
+                                                        <path
+                                                            d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0">
+                                                        </path>
+                                                    </svg>&nbsp;View
+                                                </a>
+                                                <label class="edit-toggle-switch">
+                                                    <input type="checkbox" class="edit-mode-toggle" data-row="1">
+                                                    <span class="toggle-slider">
+                                                        <span class="toggle-text">OFF</span>
+                                                        <span class="toggle-text">ON</span>
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="text-center d-table-row">
+                                        <td><img class="img-fluid" id="criminal-image-2"
+                                                src="assets/img/Portrait/raheel.png" height="50" width="50" alt="Image"
+                                                style="width: 150px;border-radius: 10px;border: 0px solid rgb(95,95,95) ;">
+                                        </td>
+                                        <td class="align-content-center">Nazimabad-Express-Karachi</td>
+                                        <td class="align-content-center">Raheel Junaid</td>
+                                        <td class="align-content-center">42201-4343434-5</td>
+                                        <td class="align-content-center">04/14/2024</td>
+                                        <td class="align-content-center"><button class="btn btn-warning btn-sm"
+                                                type="button"
+                                                style="background: rgba(215,115,42,0.12);border-style: none;border-radius: 18px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: #fe0f00;font-weight: bold;font-size: 12px;height: 34px;width: 66.2656px;padding-top: 4px;">&nbsp;No</button>
+                                        </td>
+                                        <td class="align-content-center"><button class="btn btn-primary btn-sm"
+                                                type="button"
+                                                style="background: rgba(57,205,136,0.14);border-style: none;border-radius: 23px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-success);font-weight: bold;font-size: 12px;height: 34px;width: 70.2656px;"><i
+                                                    class="icon ion-android-done-all"
+                                                    style="font-size: 13px;"></i>&nbsp;Yes</button></td>
+                                        <td class="align-content-center"><button class="btn btn-primary btn-sm"
+                                                type="button"
+                                                style="background: rgba(57,205,136,0.14);border-style: none;border-radius: 23px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-success);font-weight: bold;font-size: 12px;height: 34px;width: 70.2656px;"><i
+                                                    class="icon ion-android-done-all"
+                                                    style="font-size: 13px;"></i>&nbsp;Yes</button></td>
+                                        <td class="text-center align-content-center">
+                                            <div
+                                                class="d-flex flex-column justify-content-center align-items-center gap-2">
+                                                <a class="btn btn-primary" role="button"
+                                                    style="background: var(--bs-highlight-color);border-style: none;border-radius: 4px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-white);font-weight: bold;font-size: 12px;height: 30px;box-shadow: 0px 1px 5px 1px #b4b4b4;"
+                                                    href="Print-two-section-General.html">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+                                                        fill="currentColor" viewBox="0 0 16 16" class="bi bi-printer"
+                                                        style="font-size: 16px;">
+                                                        <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"></path>
+                                                        <path
+                                                            d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1">
+                                                        </path>
+                                                    </svg>&nbsp;Print
+                                                </a>
+
+                                                <a class="btn btn-primary btn-sm" role="button"
+                                                    style="background: var(--bs-body-bg);border-style: none;border-radius: 4px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-emphasis-color);font-weight: bold;font-size: 12px;height: 30px;box-shadow: 0px 1px 8px 2px #cfcfcf;"
+                                                    href="Accused-Employee-View-Posted-Admin.html">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+                                                        fill="currentColor" viewBox="0 0 16 16" class="bi bi-eye"
+                                                        style="font-size: 16px;">
+                                                        <path
+                                                            d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z">
+                                                        </path>
+                                                        <path
+                                                            d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0">
+                                                        </path>
+                                                    </svg>&nbsp;View
+                                                </a>
+
+                                                <label class="edit-toggle-switch">
+                                                    <input type="checkbox" class="edit-mode-toggle" data-row="2">
+                                                    <span class="toggle-slider">
+                                                        <span class="toggle-text">OFF</span>
+                                                        <span class="toggle-text">ON</span>
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </td>
+
+                                    </tr>
+                                    <tr class="text-center d-table-row">
+                                        <td><img class="img-fluid" id="criminal-image-1"
+                                                src="assets/img/Portrait/saqib.jpg" height="50" width="50" alt="Image"
+                                                style="width: 150px;border-radius: 10px;border: 0px solid rgb(95,95,95) ;">
+                                        </td>
+                                        <td class="align-content-center">SKT-Sialkot</td>
+                                        <td class="align-content-center">Saqib Hussain</td>
+                                        <td class="align-content-center">42201-4262132-5</td>
+                                        <td class="align-content-center">08/06/2023</td>
+                                        <td class="align-content-center"><button class="btn btn-primary btn-sm"
+                                                type="button"
+                                                style="background: rgba(57,205,136,0.14);border-style: none;border-radius: 23px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-success);font-weight: bold;font-size: 12px;height: 34px;width: 70.2656px;">&nbsp;Yes</button>
+                                        </td>
+                                        <td class="align-content-center"><button class="btn btn-warning btn-sm"
+                                                type="button"
+                                                style="background: rgba(215,115,42,0.12);border-style: none;border-radius: 18px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: #fe0f00;font-weight: bold;font-size: 12px;height: 34px;width: 66.2656px;padding-top: 4px;"><i
+                                                    class="icon ion-android-close"
+                                                    style="font-size: 13px;"></i>&nbsp;No</button></td>
+                                        <td class="align-content-center"><button class="btn btn-warning btn-sm"
+                                                type="button"
+                                                style="background: rgba(215,115,42,0.12);border-style: none;border-radius: 18px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: #fe0f00;font-weight: bold;font-size: 12px;height: 34px;width: 66.2656px;padding-top: 4px;"><i
+                                                    class="icon ion-android-close"
+                                                    style="font-size: 13px;"></i>&nbsp;No</button></td>
+                                        <td class="text-center align-content-center">
+                                            <div
+                                                class="d-flex flex-column justify-content-center align-items-center gap-2">
+                                                <a class="btn btn-primary" role="button"
+                                                    style="background: var(--bs-highlight-color);border-style: none;border-radius: 4px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-white);font-weight: bold;font-size: 12px;height: 30px;box-shadow: 0px 1px 5px 1px #b4b4b4;">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+                                                        fill="currentColor" viewBox="0 0 16 16" class="bi bi-printer"
+                                                        style="font-size: 16px;">
+                                                        <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"></path>
+                                                        <path
+                                                            d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1">
+                                                        </path>
+                                                    </svg>&nbsp;Print
+                                                </a>
+                                                <a class="btn btn-primary btn-sm" role="button"
+                                                    style="background: var(--bs-body-bg);border-style: none;border-radius: 4px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-emphasis-color);font-weight: bold;font-size: 12px;height: 30px;box-shadow: 0px 1px 8px 2px #cfcfcf;"
+                                                    href="Accused-Employee-View-Posted-Admin.html">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+                                                        fill="currentColor" viewBox="0 0 16 16" class="bi bi-eye"
+                                                        style="font-size: 16px;">
+                                                        <path
+                                                            d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z">
+                                                        </path>
+                                                        <path
+                                                            d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0">
+                                                        </path>
+                                                    </svg>&nbsp;View
+                                                </a>
+                                                <label class="edit-toggle-switch">
+                                                    <input type="checkbox" class="edit-mode-toggle" data-row="3">
+                                                    <span class="toggle-slider">
+                                                        <span class="toggle-text">OFF</span>
+                                                        <span class="toggle-text">ON</span>
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="text-center d-table-row">
+                                        <td><img class="img-fluid" id="criminal-image-3"
+                                                src="assets/img/Portrait/raheel.png" height="50" width="50" alt="Image"
+                                                style="width: 150px;border-radius: 10px;border: 0px solid rgb(95,95,95) ;">
+                                        </td>
+                                        <td class="align-content-center">Nazimabad-Express-Karachi</td>
+                                        <td class="align-content-center">Raheel Junaid</td>
+                                        <td class="align-content-center">42201-4343434-5</td>
+                                        <td class="align-content-center">04/14/2024</td>
+                                        <td class="align-content-center"><button class="btn btn-warning btn-sm"
+                                                type="button"
+                                                style="background: rgba(215,115,42,0.12);border-style: none;border-radius: 18px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: #fe0f00;font-weight: bold;font-size: 12px;height: 34px;width: 66.2656px;padding-top: 4px;">&nbsp;No</button>
+                                        </td>
+                                        <td class="align-content-center"><button class="btn btn-warning btn-sm"
+                                                type="button"
+                                                style="background: rgba(215,115,42,0.12);border-style: none;border-radius: 18px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: #fe0f00;font-weight: bold;font-size: 12px;height: 34px;width: 66.2656px;padding-top: 4px;"><i
+                                                    class="icon ion-android-close"
+                                                    style="font-size: 13px;"></i>&nbsp;No</button></td>
+                                        <td class="align-content-center"><button class="btn btn-warning btn-sm"
+                                                type="button"
+                                                style="background: rgba(215,115,42,0.12);border-style: none;border-radius: 18px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: #fe0f00;font-weight: bold;font-size: 12px;height: 34px;width: 66.2656px;padding-top: 4px;"><i
+                                                    class="icon ion-android-close"
+                                                    style="font-size: 13px;"></i>&nbsp;No</button></td>
+                                        <td class="text-center align-content-center">
+                                            <div
+                                                class="d-flex flex-column justify-content-center align-items-center gap-2">
+                                                <a class="btn btn-primary" role="button"
+                                                    style="background: var(--bs-highlight-color);border-style: none;border-radius: 4px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-white);font-weight: bold;font-size: 12px;height: 30px;box-shadow: 0px 1px 5px 1px #b4b4b4;"
+                                                    href="Print-two-section-General.html">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+                                                        fill="currentColor" viewBox="0 0 16 16" class="bi bi-printer"
+                                                        style="font-size: 16px;">
+                                                        <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"></path>
+                                                        <path
+                                                            d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1">
+                                                        </path>
+                                                    </svg>&nbsp;Print
+                                                </a>
+                                                <a class="btn btn-primary btn-sm" role="button"
+                                                    style="background: var(--bs-body-bg);border-style: none;border-radius: 4px;padding-right: 14px;padding-left: 13px;font-family: Poppins, sans-serif;color: var(--bs-emphasis-color);font-weight: bold;font-size: 12px;height: 30px;box-shadow: 0px 1px 8px 2px #cfcfcf;"
+                                                    href="Accused-Employee-View-Posted-Admin.html">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em"
+                                                        fill="currentColor" viewBox="0 0 16 16" class="bi bi-eye"
+                                                        style="font-size: 16px;">
+                                                        <path
+                                                            d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z">
+                                                        </path>
+                                                        <path
+                                                            d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0">
+                                                        </path>
+                                                    </svg>&nbsp;View
+                                                </a>
+                                                <label class="edit-toggle-switch">
+                                                    <input type="checkbox" class="edit-mode-toggle" data-row="4">
+                                                    <span class="toggle-slider">
+                                                        <span class="toggle-text">OFF</span>
+                                                        <span class="toggle-text">ON</span>
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/bs-init.js"></script>
+    <script src="assets/js/First-Section-Image/Nic-Number.js"></script>
+    <script src="assets/js/General-Information/disabledField.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+    <script src="assets/js/Incident-Admin-Filter-New/filter-search-1.js"></script>
+    <script src="assets/js/Incident-Admin-Filter-New/GeneralSearch.js"></script>
+    <script src="assets/js/Select-Search-Search-Select-V1.js"></script>
+    <script src="assets/js/users/toggleButton.js"></script>
+    <script>
+        // Edit Mode Toggle Functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggleSwitches = document.querySelectorAll('.edit-mode-toggle');
+
+            toggleSwitches.forEach(function (toggle) {
+                toggle.addEventListener('change', function () {
+                    const rowNumber = this.getAttribute('data-row');
+
+                    if (this.checked) {
+                        console.log('Edit mode ON for row ' + rowNumber);
+                        // Add your edit mode functionality here
+                        // For example: enable editing of fields in this row
+
+                        // Show confirmation
+                        alert('Edit mode ON for row ' + rowNumber);
+                    } else {
+                        console.log('Edit mode OFF for row ' + rowNumber);
+                        // Add your view mode functionality here
+                        // For example: disable editing of fields in this row
+
+                        // Show confirmation
+                        alert('Edit mode OFF for row ' + rowNumber);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

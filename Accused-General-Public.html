@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>CID</title>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Nastaliq+Urdu&amp;subset=arabic,latin-ext&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins&amp;display=swap">
+    <link rel="stylesheet" href="assets/fonts/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/CriminalImage.css">
+    <link rel="stylesheet" href="assets/css/Navbar-Right-Links-Dark-icons.css">
+    <link rel="stylesheet" href="assets/css/Select-Search.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+<script src="assets/js/filter.js"></script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-md sticky-top shadow py-3 navbar-dark" style="background: var(--bs-blue);">
+        <div class="container-fluid"><a class="navbar-brand d-flex align-items-center" href="#" style="width: 120px;"><span class="bs-icon-sm bs-icon-rounded bs-icon-primary d-flex justify-content-center align-items-center me-2 bs-icon" style="width: 100%;height: 26px;"><img class="img-fluid" src="assets/img/Logo/logo-GLPI-250-black.png" width="75" height="28" style="width: 100%;background: var(--bs-navbar-brand-color);padding: 3px;border-radius: 3px;padding-right: 8px;padding-left: 8px;"></span></a><button data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#navcol-2"><span class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navcol-2">
+                <ul class="navbar-nav ms-auto"></ul>
+                <div style="margin-right: 12px;">
+                    <div class="dropdown d-xl-flex align-items-xl-center"><a class="dropdown-toggle" aria-expanded="false" data-bs-toggle="dropdown" href="#" style="background: #ffffff00;padding: 9px;border-radius: 3px;padding-top: 6px;padding-bottom: 6px;border-width: 1px;border-style: solid;color: var(--bs-navbar-active-color);padding-right: 10px;padding-left: 10px;"><i class="fa fa-user-circle"></i>&nbsp;<span>&nbsp;Saqib Hussain&nbsp;</span></a>
+                        <div class="dropdown-menu" style="margin-left: 0px;margin-top: 2px;border-top-right-radius: 0px;border-bottom-right-radius: 0px;"><a class="dropdown-item" href="incident-list-user-new.html">My Incidents</a><a class="dropdown-item" href="habitual-search-user-new.html">All Incidents</a><a class="dropdown-item" href="chnagePassword-User.html">Change Password</a><a class="dropdown-item" href="login.html">Logout</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <section style="height: 100%;margin-top: 24px;">
+        <div class="container" style="height: 100%;">
+            <div style="margin-bottom: 16px;">
+                <h4 style="padding-bottom: 0px;margin-bottom: 4px;color: var(--bs-blue);font-family: Poppins, sans-serif;border-bottom: 0px solid rgba(211,211,211,0.71);font-size: 24px; font-weight:550;">Create Incident</h4><span style="font-family: Poppins, sans-serif;font-size: 14px;background: rgba(255,59,83,0.19);padding: 4px;border-radius: 3px;padding-bottom: 0px;padding-top: 0px;border: 1px solid rgb(180,35,35);padding-right: 4px;padding-left: 4px;">General Public</span>
+            </div>
+            <div class="row" style="height: 100%;">
+                <div class="col-8" style="height: 100%;"><div id="camera-box" class=" mb-3" style="width: 100%; height: 650px; overflow: hidden;">
+    <video id="video" width="100%" height="100%" autoplay preload="none" style="width: 100%; height: 100%; border: 1.5px dashed rgb(229, 130, 130);"></video>
+    <canvas id="canvas" style="object-fit: contain;"></canvas>
+</div>
+<div class="d-flex justify-content-start gap-3">
+    <!-- <button class="btn btn-primary" id="capture-btn" type="button">Capture Image</button> -->
+    <button class="btn btn-primary d-flex align-items-center" id="capture-btn" type="button" style="border-radius: 4px;">
+        <i class="fa fa-camera me-2"></i> <!-- Camera Icon -->
+        Capture Image
+      </button>
+
+      <button class="btn btn-warning d-none" id="recapture-btn" type="button">
+        <i class="fa fa-undo me-2"></i>Recapture</button>
+
+
+    <label for="upload-btn" class="btn btn-outline-primary mb-0" style="border-radius: 4px;"> 
+        <i class="fa fa-upload me-2"></i><!-- Upload Icon -->
+         Upload Image</label>
+    <input type="file" id="upload-btn" class="d-none" accept="image/*"> 
+   
+</div></div>
+                <div class="col-4" style="height: 600px;">
+                    <div class="d-flex flex-column">
+                        <div style="margin-right: 0px;"><label class="form-label" style="font-size: 16px;line-height: 24px;font-family: Poppins, sans-serif; font-weight: 500;">Name</label><input type="text" class="form-control"></div>
+                        <div style="margin-top: 12px;"><label class="form-label" style="font-family: Poppins, sans-serif; font-weight:500;\">Father's Name</label><input type="text" class="form-control"></div>
+                        <div style="margin-top: 12px;"><label class="form-label" style="font-family: Poppins, sans-serif; font-weight:500;\">Phone Number</label><input type="number" class="form-control"></div>
+                        <div style="margin-top: 12px;"><label class="form-label" style="font-family: Poppins, sans-serif; font-weight:500;\">CNIC</label><input type="text" id="nic" class="form-control" maxlength="16" pattern="/^\d{5}-\d{7}-\d{1}$/"></div>
+                        <div style="margin-top: 12px;"><label class="form-label" style="font-family: Poppins, sans-serif; font-weight:500;\">Residential Address</label><input type="text" class="form-control"></div>
+                        <div style="margin-top: 12px;margin-bottom: 10px;"><label class="form-label" style="font-family: Poppins, sans-serif; font-weight:500;\">Time of incident</label><input class="form-control" type="datetime-local"></div>
+                        <div style="margin-top: 12px;"><label class="form-label" style="font-family: Poppins, sans-serif; font-weight:500;">Description of the committed crime</label><textarea class="form-control" rows="4"></textarea></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 30px;">
+        <div class="container">
+            <div class="accordion" role="tablist" id="accordion-1">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" role="tab"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-1 .item-1" aria-expanded="true" aria-controls="accordion-1 .item-1" style="font-family: Poppins, sans-serif;background: #ffffff;">Statement of the Accused</button></h2>
+                    <div class="accordion-collapse collapse show item-1" role="tabpanel" data-bs-parent="#accordion-1">
+                        <div class="accordion-body">
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row">
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Was anyone involved with you? Name and Description.</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا کوئی اور شخص آپ کے ساتھ شامل تھا؟ نام اور تفصیل لکھیں</label></div><textarea class="form-control" rows="4" style="margin-top: 0;font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">What is your explanation for your criminal act?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">آپ اپنے مجرمانہ عمل کی کیا وضاحت کریں گے؟</label></div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Are you under influence of any drug?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا آپ کسی نشہ آور چیز کے زیرِ اثر ہیں؟</label></div>
+                                        <div class="container" style="padding-right: 0px;padding-left: 0px;"><select class="form-select-sm form-control" style="border-bottom-right-radius: 0px;border-bottom-left-radius: 0px;background: #edf4fe;border: 1px dashed rgb(165,201,255);" cursor="pointer">
+                                                <option value="" selected="">Select Option</option>
+                                                <option value="no">No</option>
+                                                <option value="yes">Yes</option>
+                                            </select><textarea class="form-control" rows="3" style="border-top-left-radius: 0px;border-top-right-radius: 0px;padding-right: 6px;padding-left: 6px;" placeholder="If yes, then enter the description here"></textarea></div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Have you been incriminated before?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا آپ پر اس سے پہلے بھی الزام لگ چکا ہے؟</label></div>
+                                        <div class="container" style="padding-right: 0px;padding-left: 0px;"><select class="form-select-sm form-control" style="border-bottom-right-radius: 0px;border-bottom-left-radius: 0px;background: #edf4fe;border: 1px dashed rgb(165,201,255);">
+                                                <option value="" selected="">Select Option</option>
+                                                <option value="no">No</option>
+                                                <option value="yes">Yes</option>
+                                            </select><textarea class="form-control" rows="3" style="border-top-left-radius: 0px;border-top-right-radius: 0px;padding-right: 6px;padding-left: 6px;" placeholder="If yes, then enter the description here"></textarea></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Are you under pressure to give this statement?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا آپ پر یہ&nbsp; بیان دینے کے لیے دباؤ ڈالا جا رہا ہے؟</label></div>
+                                        <div class="container" style="padding-right: 0px;padding-left: 0px;"><select class="form-select-sm form-control" style="border-bottom-right-radius: 0px;border-bottom-left-radius: 0px;background: #edf4fe;border: 1px dashed rgb(165,201,255);" cursor="pointer">
+                                                <option value="" selected="">Select Option</option>
+                                                <option value="no">No</option>
+                                                <option value="yes">Yes</option>
+                                            </select><textarea class="form-control" rows="3" style="border-top-left-radius: 0px;border-top-right-radius: 0px;padding-right: 6px;padding-left: 6px;" placeholder="If yes, then enter the description here"></textarea></div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Is there anything else you want to tell us about or submit in your defense?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا آپ ہمارے ساتھ کوئی اور بات شیئر کرنا چاہتے ہیں یا اپنے دفاع میں کچھ پیش کرنا چاہتے ہیں؟</label></div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-12">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Any other entailing crucial information with respect to the committed crime which is not being catered through aforementioned question / queries may be added below</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">جرم سے متعلق کوئی اور اہم معلومات جو اوپر دی گئی سوالات میں شامل نہیں ہو سکیں، وہ نیچے لکھیں</label></div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 16px;margin-bottom: 30px;">
+        <div class="container">
+            <div class="accordion" role="tablist" id="accordion-2">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" role="tab"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-2 .item-1" aria-expanded="true" aria-controls="accordion-2 .item-1" style="font-family: Poppins, sans-serif;color: var(--bs-black);">Witnesses of the incident</button></h2>
+                    <div class="accordion-collapse collapse show item-1" role="tabpanel" data-bs-parent="#accordion-2">
+                        <div class="accordion-body">
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row">
+                                <div class="col-3 col-sm-12 col-md-12 col-lg-3">
+                                    <div><label class="form-label" title="واقعے کے وقت آپ کہاں تھے؟">Name</label><input type="text" class="form-control"></div>
+                                </div>
+                                <div class="col-3 col-sm-12 col-md-12 col-lg-3">
+                                    <div><label class="form-label" title="واقعے کے وقت آپ کہاں تھے؟">Designation</label><input type="text" class="form-control"></div>
+                                </div>
+                                <div class="col-3 col-sm-12 col-md-12 col-lg-3">
+                                    <div><label class="form-label" title="واقعے کے وقت آپ کہاں تھے؟">Department</label><input type="text" class="form-control"></div>
+                                </div>
+                                <div class="col-3 col-sm-12 col-md-12 col-lg-3">
+                                    <div><label class="form-label" title="واقعے کے وقت آپ کہاں تھے؟">Employee ID</label><input type="text" class="form-control"></div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Where were you at the time of incident?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">واقعے کے وقت آپ کہاں موجود تھے؟</label></div>
+                                    </div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">What were you doing when you saw the incident?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">جب آپ نے واقعہ دیکھا، اُس وقت آپ کیا کر رہے تھے؟</label></div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Can you describe the suspect's appearance? or can you identify the suspect from photo?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;text-align: right;">کیا آپ مشتبہ شخص کی شکل و صورت بیان کر سکتے ہیں؟ یا کیا آپ تصویر میں مشتبہ شخص کو پہچان سکتے ہیں؟</label></div>
+                                    </div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Can you elaborate the witnessed incident?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا آپ پیش آئے ہوئے واقعے کی تفصیل بیان کر سکتے ہیں؟</label></div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 16px;margin-bottom: 30px;">
+        <div class="container">
+            <div class="accordion" role="tablist" id="accordion-3">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" role="tab"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-3 .item-1" aria-expanded="true" aria-controls="accordion-3 .item-1" style="font-family: Poppins, sans-serif;color: var(--bs-black);">Essential Queries from the Complainant (Admin Person)</button></h2>
+                    <div class="accordion-collapse collapse show item-1" role="tabpanel" data-bs-parent="#accordion-3">
+                        <div class="accordion-body">
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row">
+                                <div class="col-3 col-sm-12 col-md-12 col-lg-3">
+                                    <div><label class="form-label" data-bs-toggle="tooltip" data-bss-tooltip="">Name</label><input type="text" class="form-control"></div>
+                                </div>
+                                <div class="col-3 col-sm-12 col-md-12 col-lg-3">
+                                    <div><label class="form-label" data-bs-toggle="tooltip" data-bss-tooltip="">Employee ID</label><input type="text" class="form-control"></div>
+                                </div>
+                                <div class="col-3 col-sm-12 col-md-12 col-lg-3">
+                                    <div><label class="form-label" data-bs-toggle="tooltip" data-bss-tooltip="">Designation</label><input type="text" class="form-control"></div>
+                                </div>
+                                <div class="col-3 col-sm-12 col-md-12 col-lg-3">
+                                    <div><label class="form-label" data-bs-toggle="tooltip" data-bss-tooltip="">Department</label><input type="text" class="form-control"></div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">How did you come to know about the incident?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">آپ کو اس واقعے کے بارے میں کیسے پتا چلا؟</label></div>
+                                    </div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">What time was the accused detained?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">ملزم کو کس وقت گرفتار کیا گیا تھا؟</label></div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Where the incident took place ?was there any specific location?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;text-align: right;">واقعہ کہاں پیش آیا؟ کیا کوئی خاص جگہ تھی؟</label></div>
+                                    </div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Was anything stolen or damaged during the crime?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا جرم کے دوران کچھ چوری ہوا یا نقصان پہنچا؟</label></div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Were the stolen items recovered?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا چوری شدہ اشیاء برآمد ہو گئی ہیں؟</label></div>
+                                        <div class="container" style="padding-right: 0px;padding-left: 0px;"><select class="form-select-sm form-control" style="border-bottom-right-radius: 0px;border-bottom-left-radius: 0px;background: #edf4fe;border: 1px dashed rgb(165,201,255);" cursor="pointer">
+                                                <option value="" selected="">Select Option</option>
+                                                <option value="no">No</option>
+                                                <option value="yes">Yes</option>
+                                            </select><textarea class="form-control" rows="3" style="border-top-left-radius: 0px;border-top-right-radius: 0px;padding-right: 6px;padding-left: 6px;" placeholder="If yes, then enter the description here"></textarea></div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Have you recovered any amount from the suspect?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا چوری شدہ اشیاء برآمد ہو گئی ہیں؟</label></div>
+                                        <div class="container" style="padding-right: 0px;padding-left: 0px;"><select class="form-select-sm form-control" style="border-bottom-right-radius: 0px;border-bottom-left-radius: 0px;background: #edf4fe;border: 1px dashed rgb(165,201,255);" cursor="pointer">
+                                                <option value="" selected="">Select Option</option>
+                                                <option value="no">No</option>
+                                                <option value="yes">Yes</option>
+                                            </select><textarea class="form-control" rows="3" style="border-top-left-radius: 0px;border-top-right-radius: 0px;padding-right: 6px;padding-left: 6px;" placeholder="If yes, then enter the description here"></textarea></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Have you video recorded confessional statement?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;text-align: right;">کیا آپ نے اعترافی بیان کی ویڈیو ریکارڈنگ کی ہے؟</label></div>
+                                    </div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Were there any security / CCTV cameras in the area that may have captured footage of the crime?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;text-align: right;">کیا اس علاقے میں کوئی سیکیورٹی یا سی سی ٹی وی کیمرے موجود تھے جنہوں نے جرم کی ویڈیو ریکارڈ کی ہو؟</label></div>
+                                        <div class="container" style="padding-right: 0px;padding-left: 0px;"><select class="form-select-sm form-control" style="border-bottom-right-radius: 0px;border-bottom-left-radius: 0px;background: #edf4fe;border: 1px dashed rgb(165,201,255);" cursor="pointer">
+                                                <option value="" selected="">Select Option</option>
+                                                <option value="no">No</option>
+                                                <option value="yes">Yes</option>
+                                            </select><textarea class="form-control" rows="3" style="border-top-left-radius: 0px;border-top-right-radius: 0px;padding-right: 6px;padding-left: 6px;" placeholder="If yes, then enter the description here"></textarea></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Has the suspect confessed about the commission of an offence?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;text-align: right;">کیا ملزم نے جرم کرنے کا اعتراف کیا ہے؟</label></div>
+                                    </div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Have you obtained the written confessional statement?</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا آپ نے تحریری اعترافی بیان حاصل کر لیا ہے؟</label></div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Was the accused intoxicated or abusive</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا ملزم نشے میں تھا یا بدتمیزی کر رہا تھا؟</label></div>
+                                        <div class="container" style="padding-right: 0px;padding-left: 0px;"><select class="form-select-sm form-control" style="border-bottom-right-radius: 0px;border-bottom-left-radius: 0px;background: #edf4fe;border: 1px dashed rgb(165,201,255);" cursor="pointer">
+                                                <option value="" selected="">Select Option</option>
+                                                <option value="no">No</option>
+                                                <option value="yes">Yes</option>
+                                            </select><textarea class="form-control" rows="3" style="border-top-left-radius: 0px;border-top-right-radius: 0px;padding-right: 6px;padding-left: 6px;" placeholder="If yes, then enter the description here"></textarea></div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Was any sort of harassment involved in the incident? (i.e Customer to customer , Customer to employee)</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">کیا واقعے میں کسی قسم کی ہراسانی شامل تھی؟ (مثلاً، کسٹمر سے کسٹمر، یا کسٹمر سے ملازم)</label></div>
+                                        <div class="container" style="padding-right: 0px;padding-left: 0px;"><select class="form-select-sm form-control" style="border-bottom-right-radius: 0px;border-bottom-left-radius: 0px;background: #edf4fe;border: 1px dashed rgb(165,201,255);" cursor="pointer">
+                                                <option value="" selected="">Select Option</option>
+                                                <option value="no">No</option>
+                                                <option value="yes">Yes</option>
+                                            </select><textarea class="form-control" rows="3" style="border-top-left-radius: 0px;border-top-right-radius: 0px;padding-right: 6px;padding-left: 6px;" placeholder="If yes, then enter the description here"></textarea></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-top: 24px;">
+                                <div class="col-12">
+                                    <div><label class="form-label" style="font-family: Poppins, sans-serif;">Any other entailing crucial information with respect to the committed crime which is not being catered through the aforementioned question/queries may be added below</label>
+                                        <div class="d-xl-flex justify-content-xl-end"><label class="form-label" style="font-family: 'Noto Nastaliq Urdu', serif;margin-bottom: 12px;">جرم سے متعلق کوئی اور اہم معلومات جو اوپر دی گئی سوالات میں شامل نہیں ہو سکیں، وہ نیچے فراہم کریں</label></div><textarea class="form-control" rows="4" style="font-family: 'Noto Nastaliq Urdu', serif;"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section style="margin-top: 16px;margin-bottom: 30px;">
+        <div class="container">
+            <div class="accordion" role="tablist" id="accordion-4">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" role="tab"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-4 .item-1" aria-expanded="true" aria-controls="accordion-4 .item-1" style="font-family: Poppins, sans-serif;color: var(--bs-black);">Documents / Digital Evidence</button></h2>
+                    <div class="accordion-collapse collapse show item-1" role="tabpanel" data-bs-parent="#accordion-4">
+                        <div class="accordion-body">
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-bottom: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label">CNIC</label><input class="form-control-sm form-control" type="file" multiple=""></div>
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label">Video of confession</label></div><input class="form-control-sm form-control" type="file">
+                                </div>
+                                <div class="col-6" style="margin: 0px;margin-top: 24px;">
+                                    <div><label class="form-label">Written confession statement </label></div><input class="form-control-sm form-control" type="file">
+                                </div>
+                                <div class="col-6" style="margin: 0px;margin-top: 24px;">
+                                    <div><label class="form-label">List and snaps of Items recovered </label></div><input class="form-control-sm form-control" type="file" multiple="">
+                                </div>
+                            </div>
+                            <div class="row d-flex flex-row flex-sm-column flex-md-column flex-lg-row" style="margin-bottom: 24px;">
+                                <div class="col-6">
+                                    <div><label class="form-label">FIR copy</label><label class="form-label" data-bs-toggle="tooltip" data-bss-tooltip="" title="واقعے کے وقت آپ کہاں تھے؟"></label></div><input class="form-control-sm form-control" type="file">
+                                </div>
+                                <div class="col-6">
+                                    <div><label class="form-label">CCTV footage of the incident</label><label class="form-label" data-bs-toggle="tooltip" data-bss-tooltip="" title="واقعے کے وقت آپ کہاں تھے؟"></label></div><input class="form-control-sm form-control" type="file" multiple="">
+                                </div>
+                                <div class="col-6" style="margin-top: 24px;">
+                                    <div><label class="form-label" style="font-size: 16px;">Internal investigation after taking confession statement</label><input class="form-control-sm form-control" type="file"></div>
+                                </div>
+                                <div class="col-6" style="margin-top: 24px;">
+                                    <div><label class="form-label" style="font-size: 16px;">Any other important Item etc.</label></div><input class="form-control-sm form-control" type="file" multiple="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container" style="margin-bottom: 30px;">
+        <div>
+            <div class="row">
+                <div class="col d-flex justify-content-xl-end"><button class="btn btn-outline-secondary" type="button" style="width: 200.9531px;border-radius: 2px;margin-right: 16px;">Cancel</button><button class="btn btn-primary" type="button" style="width: 200.9531px;border-radius: 2px;">Save</button></div>
+            </div>
+        </div>
+    </div>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/bs-init.js"></script>
+    <script src="assets/js/Attechments/Confession-Video.js"></script>
+    <script src="assets/js/First-Section-Image/CriminalImage.js"></script>
+    <script src="assets/js/First-Section-Image/Nic-Number.js"></script>
+    <script src="assets/js/General-Information/disabledField.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+    <script src="assets/js/Incident-Admin-Filter-New/GeneralSearch.js"></script>
+    <script src="assets/js/Select-Search-Search-Select-V1.js"></script>
+    <script src="assets/js/users/toggleButton.js"></script>
+</body>
+
+</html>

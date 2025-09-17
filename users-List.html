@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>CID</title>
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Noto+Nastaliq+Urdu&amp;subset=arabic,latin-ext&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins&amp;display=swap">
+    <link rel="stylesheet" href="assets/fonts/font-awesome.min.css">
+    <link rel="stylesheet" href="assets/css/CriminalImage.css">
+    <link rel="stylesheet" href="assets/css/Navbar-Right-Links-Dark-icons.css">
+    <link rel="stylesheet" href="assets/css/Select-Search.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/filter.js"></script>
+
+
+
+
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-md sticky-top shadow py-3 navbar-dark"
+        style="background: var(--bs-info-text-emphasis);">
+        <div class="container-fluid"><a class="navbar-brand d-flex align-items-center" href="#"
+                style="width: 120px;"><span
+                    class="bs-icon-sm bs-icon-rounded bs-icon-primary d-flex justify-content-center align-items-center me-2 bs-icon"
+                    style="width: 100%;height: 26px;"><img class="img-fluid"
+                        src="assets/img/Logo/logo-GLPI-250-black.png" width="75" height="28"
+                        style="width: 100%;background: var(--bs-navbar-brand-color);padding: 3px;border-radius: 3px;padding-right: 8px;padding-left: 8px;"></span></a><button
+                data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#navcol-2"><span
+                    class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navcol-2">
+                <div class="me-auto">
+                    <h4
+                        style="color: var(--bs-light);margin-bottom: 0px;font-family: Poppins, sans-serif;padding: 0px;padding-top: 4px;">
+                        Admin Panel</h4>
+                </div>
+                <div style="margin-right: 12px;">
+                    <div class="dropdown d-xl-flex align-items-xl-center"><a class="dropdown-toggle"
+                            aria-expanded="false" data-bs-toggle="dropdown" href="#"
+                            style="background: #ffffff00;padding: 9px;border-radius: 3px;padding-top: 6px;padding-bottom: 6px;border-width: 1px;border-style: solid;color: var(--bs-navbar-active-color);padding-right: 10px;padding-left: 10px;"><i
+                                class="fa fa-user-circle"></i>&nbsp;<span>&nbsp;Saqib Hussain&nbsp;</span></a>
+                        <div class="dropdown-menu"
+                            style="margin-left: 0px;margin-top: 2px;border-top-right-radius: 0px;border-bottom-right-radius: 0px;">
+                            <a class="dropdown-item" href="incident-list-admin-new-date-filter.html">All Incidents</a><a
+                                class="dropdown-item" href="users-List.html">All User</a><a class="dropdown-item"
+                                href="login.html">Logout</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <section style="margin-top: 24px;">
+        <div class="container">
+            <div class="row">
+                <div class="col d-flex flex-column"
+                    style="border-bottom-width: 0px;border-bottom-color: var(--bs-blue);">
+                    <div class="d-flex flex-row justify-content-between align-items-xl-center"
+                        style="width: 100%;padding-bottom: 0px;margin-bottom: 26px;border-bottom: 0px solid var(--bs-blue);">
+                        <h4
+                            style="color: var(--bs-blue);font-family: Poppins, sans-serif;margin-bottom: 0px;margin-left: 0px;">
+                            All User</h4><a class="btn btn-primary btn-sm shadow" role="button"
+                            style="border-radius: 3px;width: 150.3281px;margin-right: 6px;background: var(--bs-btn-bg);border-width: 0px;height: 40px;font-family: Poppins, sans-serif;padding-bottom: 0px;padding-left: 0px;padding-right: 0px;padding-top: 9px;"
+                            href="User-Creation.html">Create User</a>
+                    </div>
+                    <div style="margin-top: 0px;width: 100%;">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover table-bordered">
+                                <thead style="font-size: 14px;">
+                                    <tr class="text-center"
+                                        style="background: var(--bs-blue);color: var(--bs-white);font-family: 'Poppins';font-size: 14px;">
+                                        <th>User Name</th>
+                                        <th>Emp ID</th>
+                                        <th>Email</th>
+                                        <th>Location</th>
+                                        <th>Designation</th>
+                                        <th>Password</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="text-center">
+                                        <td>Saqib</td>
+                                        <td>58240</td>
+                                        <td>saqib.hussain@imtiaz.com.pk</td>
+                                        <td>S003</td>
+                                        <td>IT Officer</td>
+                                        <td>********</td>
+                                        <td class="text-center"><button class="btn btn-primary btn-sm" id="toggleButton"
+                                                type="button"
+                                                style="background: var(--bs-green);border-style: none;">Active</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+    <script src="assets/js/bs-init.js"></script>
+    <script src="assets/js/First-Section-Image/Nic-Number.js"></script>
+    <script src="assets/js/General-Information/disabledField.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.10/js/select2.min.js"></script>
+    <script src="assets/js/Incident-Admin-Filter-New/GeneralSearch.js"></script>
+    <script src="assets/js/Select-Search-Search-Select-V1.js"></script>
+    <script src="assets/js/users/toggleButton.js"></script>
+</body>
+
+</html>
